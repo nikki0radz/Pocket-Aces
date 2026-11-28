@@ -55,6 +55,7 @@ Run:
 - `node tests/session.test.js`
 - `node tests/quiz-session.test.js`
 - `node tests/table-practice.test.js`
+- `node tests/pip-drag.test.js`
 
 See VALIDATION.md for what was checked and the remaining device checks. Physical Bluetooth, Android dialogs, installation, and visual layout need actual-phone verification. Browser visual QA covers 320, 390 and 412 px phone widths with a simulated Android toolbar.
 
@@ -71,7 +72,7 @@ The native app checks the signed `high-five/update.json` in this repository on s
 
 A complete verified release is staged atomically. It is applied at home, never during a hand or Bluetooth connection screen. The same local HTTPS origin preserves preferences across content versions. WebView resources are served only from the bundled or verified internal files, with a restrictive CSP and no remote pages receiving the native bridge. A startup watchdog and trial marker fall back to the last working content after a failed launch and reject that revision until a new one is published. The bundled app is always available as a restore option.
 
-The 0.4.0 APK bundles revision 5; published content revision 6 adds Table Reader, more card padding and a free-standing Pip with 64 px bottom clearance plus safe-area insets. Future design/game/hint changes can be shipped by bumping REVISION in `release.py`, signing a new ZIP with the retained private key, publishing the immutable release file and replacing update.json. Native feature changes still require a newly signed APK and Android's user-controlled installation. The updater reports a higher nativeVersion and offers its signed-manifest APK download through Pip.
+The 0.4.0 APK bundles revision 5; published content revision 7 adds Table Reader, more card padding and a free-standing, draggable Pip with toolbar and safe-area clearance. Pip remembers his relative position across launches and adjusts to screen size. Home uses an in-app leave confirmation compatible with Android WebView. Future design/game/hint changes can be shipped by bumping REVISION in `release.py`, signing a new ZIP with the retained private key, publishing the immutable release file and replacing update.json. Native feature changes still require a newly signed APK and Android's user-controlled installation. The updater reports a higher nativeVersion and offers its signed-manifest APK download through Pip.
 
 Do not commit `signing/` or its password. `UpdateKey.java` is public verification material, not a credential. The private signing recovery archive is retained separately.
 

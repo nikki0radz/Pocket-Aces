@@ -36,3 +36,11 @@ Content revision 6:
 - Ten-round app click-handler tests cover configuration, selection, scoring, duplicate actions, rematch, leaving the mode, and Pip hints/result help.
 - Browser QA at 320, 390 and 412 px: old whole-hand panels, 6-player flop and 2-player river practice, correct results, ranking details, and Pip menu. Pip has transparent background, no border or box shadow, and 64 px bottom clearance above a simulated 48 px toolbar. The narrowest hand panels retain at least 22 px between the cards and their outer edges.
 - Native APK remains immutable at 0.4.0; these are signed web-content changes. Physical on-device layout and update installation remain unverified.
+
+
+Content revision 7:
+
+- Home/Back regression across all six games with browser confirm deliberately unavailable: Keep playing preserves the hand/score, Leave game clears the game and overlay, and connected exits notify Bluetooth or stop internet polling.
+- Pip event tests cover tap versus drag, click suppression, persistence, resizing/clamping, cancellation, keyboard movement, and corrupt saved data.
+- Live phone-preview checks: Table Reader and Faceoff leave sheets, cancel/exit, actual pointer drag, no accidental helper opening, tap-to-help after movement, and identical saved position after reload.
+- Required evaluator, comparison, session, quiz and Table Reader suites passed. Physical Android interaction remains unverified.

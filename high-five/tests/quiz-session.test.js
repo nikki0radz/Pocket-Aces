@@ -58,3 +58,21 @@ for(let round=1;round<=10;round++){
 }
 assert.equal(table.run('view.points'),0);table.click('do','pip-hint');assert(table.node('#overlay').innerHTML.includes('three shared cards'));table.run('home(true)');assert.equal(table.run('TablePractice.active()'),false);
 console.log('Table Reader UI passed: player/board setup, 10 rounds, multi-winner selection, scoring, duplicate controls, rematch, Pip hints/results and leaving.');
+
+// Android lacks WebChromeClient confirmation dialogs. Home uses an app sheet.
+for(const game of ['build','faceoff','kickers','holdemQuiz','omahaQuiz','tablePractice']){
+ const p=player('Nicole');p.c.confirm=()=>{throw Error('Do not use WebView confirm');};
+ p.click('game',game);p.click('do','solo');const before=p.run('JSON.stringify(view)');
+ p.click('do','home');assert.equal(p.run('screen'),'game');assert(p.node('#overlay').innerHTML.includes('Leave game'));
+ p.click('do','close');assert.equal(p.run('JSON.stringify(view)'),before,'cancel preserves exact hand and score');
+ p.c.backAction();assert(p.node('#overlay').innerHTML.includes('Leave game'));
+ p.click('do','leave-game');assert.equal(p.run('screen'),'home');assert.equal(p.run('view'),null);assert.equal(p.run('room'),null);assert.equal(p.node('#overlay').innerHTML,'');assert.equal(p.run('TablePractice.active()'),false);
+}
+for(const mode of ['bluetooth','internet']){
+ const p=player('Nicole');p.click('do','solo');p.run('window.left=0;window.disconnected=0;Android.disconnect=()=>{disconnected++}');
+ if(mode==='bluetooth')p.run('transport=true');else p.run('window.NetworkPlay={active:()=>true,leave:()=>{left++},codeHtml:()=>""}');
+ messages=[];p.click('do','home');assert.equal(p.run('disconnected'),0);assert.equal(p.run('left'),0);
+ p.click('do','leave-game');assert.equal(p.run('disconnected'),1);assert.equal(p.run('transport'),false);
+ if(mode==='bluetooth')assert(messages.some(m=>JSON.parse(m.raw).type==='leave'));else assert.equal(p.run('left'),1);
+}
+console.log('Home regression passed: six games, cancel preserves hand, app Back, confirmed exit, Bluetooth leave and internet stop.');

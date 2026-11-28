@@ -23,7 +23,7 @@ run(['java','-cp',TOOLS/'lib/d8.jar','com.android.tools.r8.D8','--lib',PLATFORM,
 with zipfile.ZipFile(BUILD/'unsigned.apk','a',compression=zipfile.ZIP_DEFLATED) as z:
     for f in (BUILD/'dex').glob('*.dex'): z.write(f,f.name)
 run([TOOLS/'zipalign','-f','-p','4',BUILD/'unsigned.apk',BUILD/'aligned.apk'])
-output=ROOT.parent/'High-Five-0.3.0.apk'
+output=ROOT.parent/'High-Five-0.4.0.apk'
 run(['java','-jar',TOOLS/'lib/apksigner.jar','sign','--ks',SIGN/'key.jks','--ks-key-alias','highfive','--ks-pass','file:'+str(SIGN/'password.txt'),'--out',output,BUILD/'aligned.apk'])
 run(['java','-jar',TOOLS/'lib/apksigner.jar','verify','--verbose',output])
 print('APK:',output,'bytes:',output.stat().st_size)

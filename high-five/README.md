@@ -1,6 +1,6 @@
 # High Five — offline Android poker practice
 
-Version 0.3.0 applies the green-and-gold Clubhouse design throughout, adds Pip from Pocket Aces, direct hand selection with a central Tie button, and signed automatic content updates. It retains four comparison games alongside the original hand builder. These are learning games with completed hands and, where applicable, all five community cards shown at once. They do not simulate betting or later streets.
+Version 0.4.0 adds private-code internet rooms and a ZIP download. It applies the green-and-gold Clubhouse design throughout, adds Pip from Pocket Aces, direct hand selection with a central Tie button, and signed automatic content updates. It retains four comparison games alongside the original hand builder. These are learning games with completed hands and, where applicable, all five community cards shown at once. They do not simulate betting or later streets.
 
 ## Games
 
@@ -18,7 +18,7 @@ Find your Five keeps its original scoring: one point for finding an optimal lega
 
 ## Install and play
 
-1. Install the same 0.3.0 APK on both Android phones (Android 8 or newer). It updates 0.1.0/0.2.0 in place using the same package and signing key.
+1. Install the same 0.4.0 APK on both Android phones (Android 8 or newer). It updates 0.1.0/0.2.0/0.3.0 in place using the same package and signing key.
 2. Pair the phones once using Android Bluetooth settings.
 3. Open High Five on both. Set your names. One selects a game and taps Host; the other taps Join and chooses the paired phone.
 4. Allow Nearby devices when Android asks. After enabling airplane mode, turn Bluetooth back on where airline rules permit it.
@@ -72,3 +72,11 @@ A complete verified release is staged atomically. It is applied at home, never d
 The APK bundles revision 3; published content revision 4 contains the same Clubhouse UI, exercising the first update path without changing rules. Future design/game/hint changes can be shipped by bumping REVISION in `release.py`, signing a new ZIP with the retained private key, publishing the immutable release file and replacing update.json. Native feature changes still require a newly signed APK and Android's user-controlled installation. The updater reports a higher nativeVersion and offers its signed-manifest APK download through Pip.
 
 Do not commit `signing/` or its password. `UpdateKey.java` is public verification material, not a credential. The private signing recovery archive is retained separately.
+
+## Internet rooms (0.4.0)
+
+Choose Play over the internet → Make a room, then send the eight-character code to the other player. They choose Join a room. The existing five games are supported; all scoring is done by the online server. Names, random hands, answers and scores are held for the two-hour room lifetime. Seat capabilities protect the room state; pending answers and private hand-builder cards are withheld. HTTP retries cannot double-score an answer or skip a round.
+
+The dedicated High Five Clubhouse server is hosted separately at https://high-five-clubhouse.nikki0radz.chatgpt.site. Its source, migrations and tests are retained in its Sites source repository. Anonymous Android room requests require the lobby's sharing setting to permit guests; do not put a Sites owner sign-in bypass token into the APK.
+
+If Android tries opening a downloaded attachment before it is saved, use High-Five-0.4.0-download.zip. Save it, open My Files → Downloads, extract it and tap the APK inside. Keep the existing app installed and choose Update. Both the APK and ZIP are released under high-five/releases/ in this repository.

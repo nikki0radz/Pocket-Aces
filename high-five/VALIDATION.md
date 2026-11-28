@@ -1,4 +1,4 @@
-# Validation — version 0.3.0
+# Validation — version 0.4.0
 
 Passed:
 
@@ -22,3 +22,9 @@ Not verified:
 
 
 Before flying: update both phones, pair once in Android settings, host/join, and complete a round of each game with mobile data/Wi-Fi off and Bluetooth on.
+
+Internet additions:
+
+- Server tests cover all five games through ten rounds and a rematch, real compare-and-swap race retries, token authentication, idempotent create/join, third-seat rejection, pending-answer privacy, expiry and CORS.
+- A two-tab browser test against the local D1 database completed create, join, independent answers, synchronized results/scores and advancing both players to round two.
+- Native WebView networking, Android installation, and physical Bluetooth remain device-only checks. Anonymous room access also depends on the dedicated lobby's sharing setting.

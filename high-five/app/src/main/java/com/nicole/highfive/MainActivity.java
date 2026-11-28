@@ -10,6 +10,8 @@ import android.bluetooth.BluetoothSocket;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.os.Handler;
 import android.os.Looper;
 import android.graphics.Color;
@@ -129,6 +131,7 @@ public final class MainActivity extends Activity {
   @JavascriptInterface public void connect(String address){runOnUiThread(()->MainActivity.this.connect(address));}
   @JavascriptInterface public void pairing(){runOnUiThread(()->startActivity(new Intent(Settings.ACTION_BLUETOOTH_SETTINGS)));}
   @JavascriptInterface public void disconnect(){runOnUiThread(()->{close();status("closed","");});}
+  @JavascriptInterface public void copyRoomCode(String code){if(code!=null&&code.matches("[A-HJ-NP-Z2-9]{8}"))runOnUiThread(()->{ClipboardManager c=(ClipboardManager)getSystemService(CLIPBOARD_SERVICE);if(c!=null)c.setPrimaryClip(ClipData.newPlainText("High Five room",code));});}
   @JavascriptInterface public void quit(){runOnUiThread(()->finish());}
   @JavascriptInterface public void ready(){runOnUiThread(()->{pageReady=true;updates.ready();});}
   @JavascriptInterface public void checkUpdates(){updates.check(true);}

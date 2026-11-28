@@ -19,3 +19,21 @@
 .pip-space .pip-launcher:active{transform:none}
 .pip-space .pip-launcher.is-dragging{cursor:grabbing}
 .pip-space .pip-launcher .pip{pointer-events:none}
+
+/* Community cards sit between the seats, on a single felt table. */
+.practice-layout{display:grid;gap:18px;margin:20px 0;padding:20px 10px;border:1px solid #72935f;border-radius:54px;background:radial-gradient(ellipse at center,#28633c70,#052d2070);box-shadow:inset 0 0 0 5px #0a3526,inset 0 0 0 6px #59824f50}
+.practice-orbit{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.practice-layout.seats-3 .practice-orbit{gap:8px}.practice-layout.seats-3 .practice-orbit>.practice-seat{width:calc((100% - 16px)/3)}
+.practice-orbit>.practice-seat{width:calc((100% - 10px)/2);max-width:156px;padding:9px 8px 12px;border-radius:18px;text-align:center}
+.practice-orbit>.practice-seat:only-child{width:50%}
+.practice-orbit .seat-top{justify-content:center;gap:5px;font-size:13px;min-height:22px;margin-bottom:6px;white-space:nowrap}
+.practice-orbit .seat-top>span:empty{display:none}.practice-orbit .seat-top>span{font-size:15px}
+.practice-orbit .private-pair{padding:3px 2px;gap:5px}
+.practice-orbit .private-pair>.card{max-width:51px;flex-basis:51px;padding:4px;border-radius:6px}
+.practice-orbit .card .rank{font-size:clamp(16px,38cqw,22px)}.practice-orbit .card .suit{display:none}.practice-orbit .card .big{font-size:clamp(20px,59cqw,29px);bottom:4px;right:4px}
+.practice-layout .practice-board{margin:0;padding:14px 6px 18px;border:0;border-top:1px solid #8da16770;border-bottom:1px solid #8da16770;border-radius:0;background:transparent}
+.practice-layout .practice-board .rowlabel{justify-content:center;gap:10px;font-size:12px;letter-spacing:0;margin:0 0 13px}
+.practice-layout .practice-board .cards{gap:5px;padding:0 3px}.practice-layout .practice-board .card{max-width:64px;flex-basis:64px}
+.practice-seat.seat-winner{border-color:var(--gold);background:#315d36}.practice-orbit .practice-seat:disabled{opacity:1;cursor:default}
+.quiz-hand+.quiz-board{margin:18px 0 0}
+@media(max-width:360px){.practice-layout{padding:17px 8px;border-radius:42px;gap:14px}.practice-layout.seats-3 .practice-orbit{gap:6px}.practice-layout.seats-3 .practice-orbit>.practice-seat{width:calc((100% - 12px)/3)}.practice-orbit>.practice-seat{padding:7px 5px 10px;border-radius:13px}.practice-orbit .seat-top{font-size:12px}.practice-orbit .private-pair{gap:4px;padding:2px 0}.practice-orbit .private-pair>.card{padding:3px}.practice-layout .practice-board{padding-left:3px;padding-right:3px}}

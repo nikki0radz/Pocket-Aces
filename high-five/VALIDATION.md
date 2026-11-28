@@ -44,3 +44,10 @@ Content revision 7:
 - Pip event tests cover tap versus drag, click suppression, persistence, resizing/clamping, cancellation, keyboard movement, and corrupt saved data.
 - Live phone-preview checks: Table Reader and Faceoff leave sheets, cancel/exit, actual pointer drag, no accidental helper opening, tap-to-help after movement, and identical saved position after reload.
 - Required evaluator, comparison, session, quiz and Table Reader suites passed. Physical Android interaction remains unverified.
+
+
+Content revision 8:
+
+- Shared-board presentation: Table Reader seats wrap above/below the central community cards, both before and after reveal. Hold’em/Omaha comparison boards sit between Hand A and Hand B.
+- Live preview at 320/390/412 px: 9-, 2- and 6-player layouts, exact horizontal board centring, no horizontal overflow, every seat present, seat selection and a correctly scored result.
+- All six required JavaScript suites passed; no native or scoring/protocol changes.

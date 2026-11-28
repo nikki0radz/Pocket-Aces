@@ -28,3 +28,11 @@ Internet additions:
 - Server tests cover all five games through ten rounds and a rematch, real compare-and-swap race retries, token authentication, idempotent create/join, third-seat rejection, pending-answer privacy, expiry and CORS.
 - A two-tab browser test against the local D1 database completed create, join, independent answers, synchronized results/scores and advancing both players to round two.
 - Native WebView networking, Android installation, and physical Bluetooth remain device-only checks. Anonymous room access also depends on the dedicated lobby's sharing setting.
+
+
+Content revision 6:
+
+- 1,120 seeded Table Reader deals across 2–9 players and flop/turn/river/mixed boards: unique cards, legal best-five search, winner rotation symmetry, kickers, made hands versus draws, full and partial ties, exact multi-winner grading and invalid inputs.
+- Ten-round app click-handler tests cover configuration, selection, scoring, duplicate actions, rematch, leaving the mode, and Pip hints/result help.
+- Browser QA at 320, 390 and 412 px: old whole-hand panels, 6-player flop and 2-player river practice, correct results, ranking details, and Pip menu. Pip has transparent background, no border or box shadow, and 64 px bottom clearance above a simulated 48 px toolbar. The narrowest hand panels retain at least 22 px between the cards and their outer edges.
+- Native APK remains immutable at 0.4.0; these are signed web-content changes. Physical on-device layout and update installation remain unverified.

@@ -3,9 +3,9 @@ const assets=path.join(__dirname,'../app/src/main/assets');let messages=[];
 function player(name){const nodes={},listeners={};const node=s=>nodes[s]||(nodes[s]={innerHTML:'',textContent:'',value:name,classList:{add(){},remove(){}},disabled:false});
  const c=vm.createContext({console,crypto:require('node:crypto').webcrypto,Uint32Array,setTimeout:()=>1,clearTimeout(){},localStorage:{getItem:()=>null,setItem(){}},document:{querySelector:node,addEventListener:(event,fn)=>listeners[event]=fn},confirm:()=>true});
  c.window=c;c.scrollTo=()=>{};c.Android={send:raw=>messages.push({from:name,raw}),host(){},disconnect(){},tap(){},quit(){}};
- for(const f of ['poker.js','compare.js','app.js','pip.js'])vm.runInContext(fs.readFileSync(path.join(assets,f),'utf8'),c);
+ for(const f of ['poker.js','compare.js','table-practice.js','app.js','pip.js'])vm.runInContext(fs.readFileSync(path.join(assets,f),'utf8'),c);
  const run=s=>vm.runInContext(s,c);run(`profile.name=${JSON.stringify(name)}`);
- const click=(kind,value)=>listeners.click({target:{closest:selector=>selector===`[data-${kind}]`?{dataset:{[kind]:value},disabled:false}:null}});
+ const click=(kind,value)=>listeners.click({target:{closest:selector=>selector===`[data-${kind.replace(/[A-Z]/g,c=>'-'+c.toLowerCase())}]`?{dataset:{[kind]:value},disabled:false}:null}});
  return {c,run,click,node};
 }
 for(const game of ['faceoff','kickers','holdemQuiz','omahaQuiz']){
@@ -47,3 +47,14 @@ helper.click('answer','a');assert(helper.node('#app').innerHTML.includes('is-sel
 helper.click('do','pip-hint');assert(helper.node('#overlay').innerHTML.includes('A nudge, not the answer.'));assert.equal(helper.run('view.phase'),'picking');assert.equal(helper.run('view.result'),null);
 helper.run('window.Android.applyUpdate=()=>{window.applied=(window.applied||0)+1;}');helper.run('handleContentUpdate({state:"ready",revision:4,message:"ready"})');assert.equal(helper.run('window.applied||0'),0,'never update during a hand');helper.run('home(true)');assert.equal(helper.run('window.applied'),1,'apply when safely home');
 console.log('Pip and redesign checks passed: guide examples, context hints without solutions, direct hand/tie selection, home-only update application.');
+
+const table=player('Nicole');table.click('game','tablePractice');assert(table.node('#app').innerHTML.includes('Players at the table'));assert(!table.node('#app').innerHTML.includes('data-do="online"'));
+table.click('tableCount','6');table.click('tableBoard','3');table.click('do','solo');assert.equal(table.run('view.deal.hole.length'),6);assert.equal(table.run('view.deal.board.length'),3);assert.equal(table.run('view.game'),'tablePractice');
+for(let round=1;round<=10;round++){
+ const winners=JSON.parse(table.run('JSON.stringify(TablePractice.solve(view.deal).winners)'));
+ for(const index of winners)table.click('seat',String(index));table.click('do','table-check');assert.equal(table.run('view.result.correct'),true);assert.equal(table.run('view.points'),round);
+ table.click('do','table-check');assert.equal(table.run('view.points'),round,'checking twice cannot rescore');table.click('do','pip-result');assert(table.node('#overlay').innerHTML.includes('Here’s what decided it.'));table.click('do','close');
+ table.click('do','table-next');assert.equal(table.run('view.round'),round===10?1:round+1);table.click('do','table-next');assert.equal(table.run('view.round'),round===10?1:round+1,'double next cannot skip');
+}
+assert.equal(table.run('view.points'),0);table.click('do','pip-hint');assert(table.node('#overlay').innerHTML.includes('three shared cards'));table.run('home(true)');assert.equal(table.run('TablePractice.active()'),false);
+console.log('Table Reader UI passed: player/board setup, 10 rounds, multi-winner selection, scoring, duplicate controls, rematch, Pip hints/results and leaving.');

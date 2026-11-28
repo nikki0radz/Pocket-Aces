@@ -1,6 +1,6 @@
 # High Five — offline Android poker practice
 
-Version 0.4.0 adds private-code internet rooms and a ZIP download. It applies the green-and-gold Clubhouse design throughout, adds Pip from Pocket Aces, direct hand selection with a central Tie button, and signed automatic content updates. It retains four comparison games alongside the original hand builder. These are learning games with completed hands and, where applicable, all five community cards shown at once. They do not simulate betting or later streets.
+Version 0.4.0 adds private-code internet rooms and a ZIP download. It applies the green-and-gold Clubhouse design throughout, adds Pip from Pocket Aces, direct hand selection with a central Tie button, and signed automatic content updates. It retains four comparison games alongside the original hand builder. Content revision 6 adds Table Reader: choose 2–9 players and a flop, turn, river or mixed board. These learning games compare the cards currently showing; they do not simulate betting.
 
 ## Games
 
@@ -10,6 +10,7 @@ Version 0.4.0 adds private-code internet rooms and a ZIP download. It applies th
 | Kicker Detective | Compare hands of the same type | Pair ranks, side cards, flush comparisons, wheel straights, ties |
 | Hold'em Showdown | Read two private cards per side plus a shared board | Best five out of seven, playing the board, kickers |
 | Omaha Showdown | Read five private cards per side plus a shared board | Exactly two private and three shared cards |
+| Table Reader | Choose the strongest player(s) among 2–9 hands with 3–5 shared cards | Current made hands, draws versus made hands, kickers and shared winners; solo only |
 | Find your Five | Pick the strongest legal five yourself | Original Omaha/Hold'em hand-building exercise |
 
 Comparison games are available solo or with two Android phones over Bluetooth. Each player answers the same question independently. Correct answers earn one point; there is no timer or speed bonus. Each match has ten rounds. Answers stay private until both players lock in, then both see the result and explanations. Solo practice reveals the result immediately after the answer is checked. Relevant deciding ranks are highlighted when the two hands have the same category.
@@ -24,7 +25,7 @@ Find your Five keeps its original scoring: one point for finding an optimal lega
 4. Allow Nearby devices when Android asks. After enabling airplane mode, turn Bluetooth back on where airline rules permit it.
 5. Tap the whole Hand A or Hand B panel, or Tie between them, then lock your answer. The host deals the next question when both people are ready.
 
-Choose Practise on my own for immediate offline play without Bluetooth. Tap Pip at the bottom right for context-sensitive hints, the ten hand rankings with examples, a kicker lesson, result explanations, update status, and a link to Pocket Aces. Pip uses bundled explanations and needs no AI/API connection. The link opens the installed Pocket Aces Android app when present, otherwise its existing website. Learning progress is not synced between the two apps.
+Choose Practise on my own for immediate offline play without Bluetooth. Tap the free-standing Pip above the bottom toolbar for context-sensitive hints, the ten hand rankings with examples, a kicker lesson, result explanations, update status, and a link to Pocket Aces. Pip uses bundled explanations and needs no AI/API connection. The link opens the installed Pocket Aces Android app when present, otherwise its existing website. Learning progress is not synced between the two apps.
 
 ## Rules
 
@@ -37,7 +38,7 @@ Choose Practise on my own for immediate offline play without Bluetooth. Tap Pip 
 
 ## Implementation
 
-Native Android Activity with bundled offline HTML/CSS/JavaScript. No accounts or game-server dependencies. Internet permission is used only by the native signed-content updater; play, hints and rankings remain fully offline. Bluetooth uses secure paired RFCOMM sockets with newline-delimited JSON (maximum 16 KiB). Protocol version 2 requires compatible protocol-2 versions on both phones. A mismatched peer receives an update message when its hello is observed.
+Native Android Activity with bundled offline HTML/CSS/JavaScript. No accounts or game-server dependencies. Internet permission supports the signed-content updater and optional online rooms; solo play, Bluetooth, hints and rankings remain offline. Bluetooth uses secure paired RFCOMM sockets with newline-delimited JSON (maximum 16 KiB). Protocol version 2 requires compatible protocol-2 versions on both phones. A mismatched peer receives an update message when its hello is observed.
 
 The host owns deals and scoring, validates guest messages against the match and round, and ignores invalid, stale, and duplicate submissions. Comparison snapshots include both question hands but withhold submitted answers and the solution until reveal. Hand-builder snapshots withhold opponent private cards and selections until reveal.
 
@@ -53,8 +54,9 @@ Run:
 - `node tests/compare.test.js`
 - `node tests/session.test.js`
 - `node tests/quiz-session.test.js`
+- `node tests/table-practice.test.js`
 
-See VALIDATION.md for what was checked and the remaining device checks. Physical Bluetooth, Android dialogs, installation, and visual layout need actual-phone verification. Browser visual QA was unavailable in this environment.
+See VALIDATION.md for what was checked and the remaining device checks. Physical Bluetooth, Android dialogs, installation, and visual layout need actual-phone verification. Browser visual QA covers 320, 390 and 412 px phone widths with a simulated Android toolbar.
 
 ## Rule references
 
@@ -69,7 +71,7 @@ The native app checks the signed `high-five/update.json` in this repository on s
 
 A complete verified release is staged atomically. It is applied at home, never during a hand or Bluetooth connection screen. The same local HTTPS origin preserves preferences across content versions. WebView resources are served only from the bundled or verified internal files, with a restrictive CSP and no remote pages receiving the native bridge. A startup watchdog and trial marker fall back to the last working content after a failed launch and reject that revision until a new one is published. The bundled app is always available as a restore option.
 
-The APK bundles revision 3; published content revision 4 contains the same Clubhouse UI, exercising the first update path without changing rules. Future design/game/hint changes can be shipped by bumping REVISION in `release.py`, signing a new ZIP with the retained private key, publishing the immutable release file and replacing update.json. Native feature changes still require a newly signed APK and Android's user-controlled installation. The updater reports a higher nativeVersion and offers its signed-manifest APK download through Pip.
+The 0.4.0 APK bundles revision 5; published content revision 6 adds Table Reader, more card padding and a free-standing Pip with 64 px bottom clearance plus safe-area insets. Future design/game/hint changes can be shipped by bumping REVISION in `release.py`, signing a new ZIP with the retained private key, publishing the immutable release file and replacing update.json. Native feature changes still require a newly signed APK and Android's user-controlled installation. The updater reports a higher nativeVersion and offers its signed-manifest APK download through Pip.
 
 Do not commit `signing/` or its password. `UpdateKey.java` is public verification material, not a credential. The private signing recovery archive is retained separately.
 

@@ -5,7 +5,7 @@ from cryptography.hazmat.primitives.serialization import pkcs12
 from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives import hashes
 ROOT=pathlib.Path(__file__).resolve().parent
-REVISION=5
+REVISION=6
 ASSETS=ROOT/'app/src/main/assets'
 OUT=ROOT/'release';(OUT/'releases').mkdir(parents=True,exist_ok=True)
 bundle=OUT/'releases'/f'clubhouse-{REVISION}.zip'

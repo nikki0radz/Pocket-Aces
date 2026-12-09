@@ -1,15 +1,28 @@
-# Pocket Aces 0.4.0
+# Pocket Aces 0.5.0
 
 A beginner poker learning app with Pip. The Android APK includes every learning
 page and opens directly without Google, ChatGPT or an API key.
 
 ## Learning and rewards
 
-Three explicit stages contain ten short lessons:
+Home is an unlockable game map with today's lesson and quiz at the top. Four
+chapters contain 12 playable stages and 29 short lessons:
 
-1. **Know your cards**: deck, suits, reading a card, values and pairs.
-2. **Read the table**: private/shared cards, flop, turn and river.
-3. **Follow a whole hand**: actions and first hand comparisons.
+1. Know your cards
+2. Read the table
+3. Follow a whole hand
+4. Build stronger hands
+5. Break a tie
+6. Seats & starting bets
+7. Read the chip action
+8. Hands still growing
+9. Chance without guesswork
+10. The tournament story
+11. Read a broadcast
+12. Put it all together
+
+This is a growing Hold’em foundation, with room for deeper strategy and variants.
+The dictionary and table practice live in Learn, away from the Home map.
 
 Each lesson teaches first, then checks every concept. Completing a lesson grants
 progress, never a new card. Each stage ends in five mixed questions; every idea
@@ -17,7 +30,7 @@ must be answered correctly to unlock the next stage and award one random unused
 card. A wrong answer uses a different example. Correct checkpoint answers survive
 closing the app. Rewards are saved and never re-drawn by replay or daily quizzes.
 The first new collection reward is a random number card; later draws include
-faces and aces. This trail offers three stage rewards toward the 52-card goal.
+faces and aces. This foundation offers 12 stage rewards toward the 52-card goal.
 
 The `pocket-aces-v1` storage key and native app-assets origin remain unchanged.
 Migration preserves older completed lessons and previously earned cards, including
@@ -47,8 +60,11 @@ management can delay delivery. Force-stopped apps need reopening; no exact-alarm
 or battery-optimisation exemption is requested. Users can change notification
 sound/visibility in Android's notification settings.
 
-Notification taps open the learning path or daily quiz. Daily quiz questions
-only use taught material, including after completing the trail. Browser preview
+Notification taps open the learning path or daily quiz. Daily quizzes contain
+five questions by default, with a ten-question choice in Settings. Sessions save
+correct answers and retry different examples after mistakes. A day is complete
+only when all questions have been answered correctly. They use taught material,
+including after completing the foundation. Browser preview
 supports themes and lessons; native notifications are available only in Android.
 No notification permission is required to learn or export design notes.
 
@@ -59,21 +75,51 @@ Live AI, API routes, screen capture and the floating overlay service have been
 removed. The APK requests neither screen-capture nor display-over-other-apps
 access. No OpenAI credentials or provider requests are used.
 
+## Automatic design and lesson updates
+
+Install 0.5.0 once to enable updates. The app checks a pinned GitHub content
+channel on open/resume, at most once every six hours; Settings can check sooner.
+A download applies on the next Activity launch or via Apply downloaded update,
+so it never replaces a lesson in progress. Offline use retains the saved copy.
+Native permissions or capabilities still require a newly installed APK.
+
+The app pins the original signing key's public key. An RSA/SHA-256 signature
+covers revision, native compatibility, size, SHA-256 and bundle filename. Bundles
+are verified and installed privately, with path and size limits. A trial that
+fails to report a rendered app rolls back to the bundled copy. Unknown future
+lesson and reward progress is retained if older content temporarily loads. No
+account login, personal progress upload or screen capture is involved.
+
+To publish a content change after testing:
+
+1. Restore the private signing folder, then run
+   `python3 scripts/publish-content.py --revision UNIQUE_INCREASING_NUMBER`.
+2. Add `--include-media` if artwork changed. Otherwise artwork comes from the APK.
+3. Commit both generated files under `pocket-updates/` atomically to the default
+   branch of `nikki0radz/Pocket-Aces`. Never change an already published revision.
+4. New native features require a compatible APK and updated min-native value.
+
+Do not publish private signing keys or passwords. The public verification key
+in `android/update-public.txt` is safe to publish. Review curriculum facts against
+primary poker rule sources when changing lessons; examples here assume standard
+no-limit Texas Hold’em with no jokers.
+
 ## Build and verification
 
 Node 20+ and a JDK are required for checks. No npm dependencies are needed.
 
 - `npm test`: learning gates, stage rewards, migration, retry variants, settings,
   screenshot hotspots, chip conservation, native origin isolation and reminder
-  local-time/DST/suppression behavior.
+  local-time/DST/suppression behavior, 5/10-question saved quizzes and signed
+  content verification (including tampering and incompatible-native rejection).
 - `npm run check`: JavaScript syntax.
 - `npm run build`: builds a static-asset Worker for the existing private Site.
 - `npm run dev`: local preview; `/__mobile` provides a 390px phone frame.
 
 For Android, set `ANDROID_JAR` to Android SDK 35's android.jar and
 `ANDROID_BUILD_TOOLS` to the SDK build-tools directory, then run
-`python3 scripts/build-android.py`. Output: `downloads/Pocket-Aces-0.4.0.apk`,
-version code 5, package `uk.co.nicole.pocketaces`, minimum SDK 26, target SDK 35.
+`python3 scripts/build-android.py`. Output: `downloads/Pocket-Aces-0.5.0.apk`,
+version code 6, package `uk.co.nicole.pocketaces`, minimum SDK 26, target SDK 35.
 Restore the original private `signing` folder for compatible updates. Do not
 publish signing material. Static asset inventory: `scripts/app-assets.json`.
 
@@ -83,4 +129,5 @@ network. External links open the user's normal browser. Android's Save document
 picker handles design-note JSON exports. Existing private Site sharing is kept.
 Automated build/signature checks and browser QA do not establish delivery on a
 physical Android phone; verify permission prompts, notification delivery and
-JSON saving on the user's device after installation.
+JSON saving and automatic update download/activation on the user's device after
+installation.

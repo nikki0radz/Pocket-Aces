@@ -1,3 +1,4 @@
+import {extraLessons} from './curriculum.js';
 // Each concept has two variants: a mistake is followed by a fresh example.
 const q = (prompt, options, answer, explanation, cards = []) => ({prompt, options, answer, explanation, cards});
 const concept = (id, ...variants) => ({id, variants});
@@ -41,6 +42,7 @@ export const lessons = [
  page('A pair beats a high-card hand.','If five cards have no pair, straight or flush, we call it a high-card hand. A one-pair hand beats it, even if that high-card hand contains an ace.','compare','A hand’s type comes first. An ace by itself does not beat a pair.'),
  page('Two pairs? Compare their ranks.','If each player has a one-pair hand, the higher pair wins. A pair of nines beats a pair of fives. If the pair ranks match, the other cards matter; we’ll cover that later.','paircompare','Here we mean two players each holding one pair, not the separate hand type called two pair.')],concepts:[concept('pairwins',q('Which five-card hand wins?',['Hand A: pair of twos','Hand B: ace high'],0,'A pair beats a high-card hand, even a very small pair.',[['2♥','2♠','7♦','9♣','J♥'],['A♣','K♦','8♥','6♠','3♣']]),q('Which five-card hand wins?',['Hand A: king high','Hand B: pair of threes'],1,'A pair of threes beats a high-card hand.',[['K♣','J♦','9♥','6♠','2♣'],['3♥','3♠','7♦','10♣','Q♥']])),concept('higherpair',q('Which five-card hand wins?',['Hand A: pair of fives','Hand B: pair of nines'],1,'Both have one pair. Nines are higher than fives.',[['5♥','5♠','K♦','8♣','2♥'],['9♣','9♦','J♥','6♠','3♣']]),q('Which five-card hand wins?',['Hand A: pair of jacks','Hand B: pair of fours'],0,'A pair of jacks beats a pair of fours.',[['J♥','J♠','7♦','9♣','2♥'],['4♣','4♦','A♥','6♠','3♣']]))]}
 ];
+lessons.push(...extraLessons);
 export const dictionary = [
  ['Ace','A card marked A. Usually the highest rank; it can be low in an A–2–3–4–5 straight.','A king loses to an ace when comparing those individual ranks.','A♠'],
  ['All-in','Putting all your remaining chips into the pot. It does not necessarily end the hand immediately.','A player with 500 chips pushes all 500 forward.'],

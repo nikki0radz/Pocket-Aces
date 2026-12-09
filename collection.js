@@ -34,7 +34,7 @@ export function restoreRewards(completed,saved,milestonePolicy=false){
   return rewards;
 }
 export function collectedCards(state) {
-  const earned=new Set([...(state.completed||[]),...(state.stagePassed||[]).map(id=>'stage:'+id)]);
+  const earned=new Set([...(state.completed||[]),...(state.stagePassed||[]).map(id=>'stage:'+id),...(state.future?.completed||[]),...(state.future?.stagePassed||[]).map(id=>'stage:'+id)]);
   return Object.entries(state.rewards||{}).filter(([id,card])=>earned.has(id)&&fullDeck.includes(card)).map(([moduleId,card])=>({moduleId,card}));
 }
 export function cardName(card) {

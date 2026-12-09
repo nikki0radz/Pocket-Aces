@@ -22,5 +22,7 @@
   "assets/triton-owen-hand.jpg",
   "stages.js",
   "preferences.js",
-  "redesign.css"
+  "redesign.css",
+  "curriculum.js",
+  "daily-quiz.js"
 ]

@@ -27,7 +27,7 @@ public class ReminderReceiver extends BroadcastReceiver {
   static boolean notify(Context c,String kind,boolean test){
     if(!allowed(c))return false;SharedPreferences p=prefs(c);
     String title=test?"Pip’s test notification":kind.equals("lesson")?"Your lesson of the day":"Your quiz of the day";
-    String text=test?"You’re all set. Pip can send learning reminders.":kind.equals("lesson")?p.getString("nextTitle","Your next lesson is waiting."):"One little question from what you’ve learned. No timer, no rush.";
+    String text=test?"You’re all set. Pip can send learning reminders.":kind.equals("lesson")?p.getString("nextTitle","Your next lesson is waiting."):"Your daily mix of questions is ready. No timer, no rush.";
     Intent open=new Intent(c,MainActivity.class).putExtra("route",test?"settings":kind.equals("lesson")?"learn":"daily").addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP|Intent.FLAG_ACTIVITY_SINGLE_TOP);
     PendingIntent tap=PendingIntent.getActivity(c,test?503:kind.equals("lesson")?501:502,open,PendingIntent.FLAG_UPDATE_CURRENT|PendingIntent.FLAG_IMMUTABLE);
     Notification notification=new Notification.Builder(c,CHANNEL).setSmallIcon(uk.co.nicole.pocketaces.R.drawable.notification_card).setContentTitle(title).setContentText(text).setStyle(new Notification.BigTextStyle().bigText(text)).setContentIntent(tap).setAutoCancel(true).setCategory(Notification.CATEGORY_REMINDER).setVisibility(Notification.VISIBILITY_PRIVATE).build();

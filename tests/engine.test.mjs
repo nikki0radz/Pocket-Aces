@@ -15,7 +15,7 @@ test('stage gates cannot be skipped; checkpoints retry mistakes and retain saved
   for(const c of stage.checks)recordCheckpoint(s,stage,c.id,true);
   assert.ok(s.stagePassed.includes(stage.id));if(nextLesson>=0)assert.equal(canOpen(s,nextLesson),true);
  }
- assert.equal(currentIndex(s),lessons.length);assert.equal(nextTask(s).kind,'done');assert.equal(Object.keys(s.rewards).length,3);
+ assert.equal(currentIndex(s),lessons.length);assert.equal(nextTask(s).kind,'done');assert.equal(Object.keys(s.rewards).length,stages.length);
 });
 test('daily quiz uses only taught topics and remains available after all stages',()=>{
  const s=emptyState();taught(s,lessons[0]);for(const day of ['2026-12-09','2026-12-10'])assert.equal(dailyQuestion(s,day).lesson.id,'deck');

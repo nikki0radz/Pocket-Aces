@@ -1,4 +1,4 @@
-# Pocket Aces 0.5.0
+# Pocket Aces 0.5.1
 
 A beginner poker learning app with Pip. The Android APK includes every learning
 page and opens directly without Google, ChatGPT or an API key.
@@ -75,9 +75,27 @@ Live AI, API routes, screen capture and the floating overlay service have been
 removed. The APK requests neither screen-capture nor display-over-other-apps
 access. No OpenAI credentials or provider requests are used.
 
+## Version checker
+
+Settings → App version & updates shows the installed native APK version from
+Android, the current design/lesson interface version, latest signed APK release,
+and last successful APK check. Check for updates checks both the design channel
+and APK release channel. An offline or invalid response never reports up to date.
+A newer APK offers a direct HTTPS download without a login. Android still asks the
+user to install it. Installing over the existing package retains local progress.
+Old 0.5.0 APKs receive this interface through the compatible signed design channel;
+that bridge is identified as native build 6 until a newer APK reports its metadata.
+
+Release metadata is RSA/SHA-256 verified with the pinned public key, with strict
+field and download URL validation. `python3 scripts/publish-release.py` signs
+`pocket-updates/release.json` using the built APK's hash, package version and build
+number. Publish the exact APK under `downloads/` together with the signed release
+metadata. Increment `package.json` version and androidVersionCode for every APK.
+Design-only releases do not pretend a newer APK has already been installed.
+
 ## Automatic design and lesson updates
 
-Install 0.5.0 once to enable updates. The app checks a pinned GitHub content
+Install 0.5.0 or later once to enable updates. The app checks a pinned GitHub content
 channel on open/resume, at most once every six hours; Settings can check sooner.
 A download applies on the next Activity launch or via Apply downloaded update,
 so it never replaces a lesson in progress. Offline use retains the saved copy.
@@ -98,6 +116,7 @@ To publish a content change after testing:
 3. Commit both generated files under `pocket-updates/` atomically to the default
    branch of `nikki0radz/Pocket-Aces`. Never change an already published revision.
 4. New native features require a compatible APK and updated min-native value.
+   Keep min-native at 6 for interface changes that also support the 0.5.0 bridge.
 
 Do not publish private signing keys or passwords. The public verification key
 in `android/update-public.txt` is safe to publish. Review curriculum facts against
@@ -118,8 +137,8 @@ Node 20+ and a JDK are required for checks. No npm dependencies are needed.
 
 For Android, set `ANDROID_JAR` to Android SDK 35's android.jar and
 `ANDROID_BUILD_TOOLS` to the SDK build-tools directory, then run
-`python3 scripts/build-android.py`. Output: `downloads/Pocket-Aces-0.5.0.apk`,
-version code 6, package `uk.co.nicole.pocketaces`, minimum SDK 26, target SDK 35.
+`python3 scripts/build-android.py`. Output: `downloads/Pocket-Aces-0.5.1.apk`,
+version code 7, package `uk.co.nicole.pocketaces`, minimum SDK 26, target SDK 35.
 Restore the original private `signing` folder for compatible updates. Do not
 publish signing material. Static asset inventory: `scripts/app-assets.json`.
 

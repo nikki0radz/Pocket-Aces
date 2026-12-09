@@ -11,8 +11,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Signed local content only. No account cookies, credentials or app permissions are updated. */
 public final class ContentUpdates {
- public static final int NATIVE_VERSION=6;
- public static final long BUNDLED_REVISION=2026120901L;
+ public static final int NATIVE_VERSION=7;
+ public static final long BUNDLED_REVISION=2026120903L;
  static final String BASE="https://raw.githubusercontent.com/nikki0radz/Pocket-Aces/main/pocket-updates/";
  static final ExecutorService EXEC=Executors.newSingleThreadExecutor();static final AtomicBoolean BUSY=new AtomicBoolean(false);
  final Context context;final SharedPreferences prefs;final File root;final byte[] key;volatile Set<String> paths=Collections.emptySet();volatile File activeDir=null;volatile String status="current";
@@ -21,7 +21,7 @@ public final class ContentUpdates {
  static byte[] read(InputStream in,int limit)throws Exception{ByteArrayOutputStream out=new ByteArrayOutputStream();byte[] buf=new byte[8192];int n;while((n=in.read(buf))!=-1){if(out.size()+n>limit)throw new IOException("Content too large");out.write(buf,0,n);}return out.toByteArray();}
  static byte[] bytes(File file,int limit)throws Exception{try(InputStream in=new FileInputStream(file)){return read(in,limit);}}
  static void write(File file,byte[] data)throws Exception{File parent=file.getParentFile();if(!parent.exists()&&!parent.mkdirs())throw new IOException("Storage unavailable");try(FileOutputStream out=new FileOutputStream(file)){out.write(data);out.getFD().sync();}}
- boolean verified(JSONObject m){return m.optInt("schema")==1&&UpdateVerifier.verify(key,m.optLong("revision"),m.optInt("minNative"),m.optInt("bytes"),m.optString("sha256"),m.optString("file"),m.optString("signature"),NATIVE_VERSION,BUNDLED_REVISION);}
+ boolean verified(JSONObject m){return m.optInt("schema")==1&&UpdateVerifier.verify(key,m.optLong("revision"),m.optInt("minNative"),m.optInt("bytes"),m.optString("sha256"),m.optString("file"),m.optString("signature"),NATIVE_VERSION,BUNDLED_REVISION-1);}
  File directory(long revision){return new File(root,"revision-"+revision);}
  Set<String> validate(File dir,JSONObject manifest,boolean install)throws Exception{
   if(!verified(manifest))throw new SecurityException("Invalid update signature");
@@ -34,6 +34,9 @@ public final class ContentUpdates {
   return Collections.unmodifiableSet(names);
  }
  public void launch(){
+  // A newer APK supersedes old downloaded content without offering it again.
+  if(prefs.getLong("active",0)<=BUNDLED_REVISION)prefs.edit().putLong("active",0).putLong("previous",0).putBoolean("trial",false).commit();
+  if(prefs.getLong("pending",0)<=BUNDLED_REVISION)prefs.edit().putLong("pending",0).commit();
   if(prefs.getBoolean("trial",false))rollback();
   long pending=prefs.getLong("pending",0),active=prefs.getLong("active",0);
   if(pending>Math.max(active,BUNDLED_REVISION))try{JSONObject m=new JSONObject(new String(bytes(new File(directory(pending),"manifest.json"),65536),StandardCharsets.UTF_8));validate(directory(pending),m,false);prefs.edit().putLong("previous",active).putLong("active",pending).putLong("pending",0).putBoolean("trial",true).commit();}catch(Exception e){prefs.edit().putLong("pending",0).apply();}
@@ -45,7 +48,7 @@ public final class ContentUpdates {
  public boolean trial(){return prefs.getBoolean("trial",false);}
  public File file(String path){File dir=activeDir;return dir!=null&&paths.contains(path)?new File(new File(dir,"web"),path):null;}
  public Set<String> paths(){return paths;}
- public JSONObject state(){JSONObject out=new JSONObject();try{out.put("type","content-update");out.put("status",status);out.put("activeRevision",Math.max(BUNDLED_REVISION,prefs.getLong("active",0)));out.put("pendingRevision",prefs.getLong("pending",0));out.put("lastChecked",prefs.getLong("lastChecked",0));out.put("automatic",true);}catch(Exception ignored){}return out;}
+ public JSONObject state(){JSONObject out=new JSONObject();try{out.put("type","content-update");android.content.pm.PackageInfo info=context.getPackageManager().getPackageInfo(context.getPackageName(),0);out.put("nativeVersionName",info.versionName);out.put("nativeVersionCode",info.versionCode);out.put("status",status);out.put("activeRevision",Math.max(BUNDLED_REVISION,prefs.getLong("active",0)));out.put("pendingRevision",prefs.getLong("pending",0));out.put("lastChecked",prefs.getLong("lastChecked",0));out.put("automatic",true);}catch(Exception ignored){}return out;}
  byte[] download(String name,int max)throws Exception{
   if(!name.equals("update.json")&&!name.matches("content-[0-9]{1,18}\\.json"))throw new SecurityException("Unexpected update URL");
   HttpsURLConnection c=(HttpsURLConnection)new URL(BASE+name).openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(8000);c.setReadTimeout(12000);c.setRequestProperty("Cache-Control","no-cache");c.setRequestProperty("Accept","application/json");

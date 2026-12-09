@@ -1,0 +1,16 @@
+{
+  "release": {
+    "versionName": "0.5.1",
+    "versionCode": 7,
+    "downloadUrl": "https://raw.githubusercontent.com/nikki0radz/Pocket-Aces/main/downloads/Pocket-Aces-0.5.1.apk",
+    "apkSha256": "123ab7936a760d0a5650cdcf495658bf9262fb5125fa1848e443c782ff5e1593",
+    "publishedAt": "2026-12-09T20:05:36.820550+00:00",
+    "notes": [
+      "App version and update checker in Settings.",
+      "See the installed APK, design version, latest release and last successful check.",
+      "Download a newer APK directly without signing in; Android confirms installation.",
+      "Design updates stay automatic and your learning progress is preserved."
+    ]
+  },
+  "signature": "MRazrKVLXh9+HpuZr/mQFDdKytdGbnV9Q8no0Rt2gMtUBrn65zfN0EGbYnwkXExMOyueoi2qqcwX0AcvdhHv8HFfobRo8wCKdiQBcj6AriqsIrQ0NWSPXNQrPR4oPhF4bwc0JGT3J5UqugOLfV488/pZohJa6cknU0ARNVc7mDVeA07SN42LrZ755XyMhafXOvUbqm5yNpZO2b5vaVl7BBll3R0EBDGooac1MpnlMWQAfIq0MHFpqhEjWiv/duK1SqlaeM0yHcY4otfO+WjaRewZ5r9JJLG/iQW9jALfxiAMZB5grUe9aSNyQmfXJW/JGKGyXXA4Wd2msf81zx+ZLrSfaxihKrJ9ubbYjYrrIe03mVD4CesQHsa+Mz/100RnjYd32VY1IdMlnbpi55l5iiCcM1qR22IWkXHNcTboLqu27eX5h0GlQmuWYiI4zG8fF1RNxFI+TqgS6DKwC73QV6JBFd1+q0BiSVbUfa5uoiGEQ3vJXFRrgbx9iU77+4Ye"
+}

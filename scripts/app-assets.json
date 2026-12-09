@@ -24,5 +24,7 @@
   "preferences.js",
   "redesign.css",
   "curriculum.js",
-  "daily-quiz.js"
+  "daily-quiz.js",
+  "versions.js",
+  "release-key.js"
 ]

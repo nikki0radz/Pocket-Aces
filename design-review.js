@@ -9,7 +9,7 @@ const bar=el('section','design-bar');bar.id='design-bar';bar.setAttribute('aria-
 const label=el('label','design-switch');const toggle=el('input');toggle.type='checkbox';toggle.setAttribute('role','switch');toggle.id='design-mode';label.append(toggle,el('span','design-switch-track'),el('strong','', 'Design mode'));
 const help=el('span','design-bar-help','Freeze the page to leave notes.');
 const listButton=button('',showList,'design-bar-button');const exportButton=button('Export JSON',download,'design-bar-button design-export');
-bar.append(label,help,listButton,exportButton);document.body.prepend(bar);document.body.classList.add('has-design-bar');
+bar.append(label,help,listButton,exportButton,button('×',()=>{setMode(false);document.body.classList.remove('design-tools-open');},'design-bar-button design-hide'));document.body.prepend(bar);document.body.classList.add('has-design-bar');
 const layer=el('div','design-layer');layer.id='design-layer';layer.hidden=true;layer.setAttribute('aria-label','Tap a place on the page to leave a design note');document.body.append(layer);
 toggle.addEventListener('change',()=>setMode(toggle.checked));
 layer.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();if(e.target.closest('.design-pin'))return;pick(e.clientX,e.clientY);});

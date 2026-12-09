@@ -6,7 +6,7 @@ const coords=t=>`left:${(t.x-CROP.x)/CROP.width*100}%;top:${(t.y-CROP.y)/CROP.he
 export function screenshotLink(){return `<button class="triton-entry" data-nav="screenshot"><span class="triton-entry-card" aria-hidden="true">K<span>♦</span></span><span><small>YOUR TRITON SCREENSHOT</small><strong>Tap it. Pip explains it.</strong><span>Owen’s hand, exactly as you saw it. Every number, card and move.</span></span></button>`;}
 
 export function tritonView(){return `<section id="triton-root" class="triton-page">
-  <button class="text-button" data-nav="watch">Back to Watch with Pip</button>
+  <button class="text-button" data-nav="watch">Back to table practice</button>
   <div class="page-heading"><div><p class="eyebrow">YOUR SCREENSHOT. ONE LITTLE AHA AT A TIME.</p><h1>What does all this mean?</h1><p>Tap any name, number, card or move. Pip’s right here.</p></div></div>
   <div class="triton-tools"><button class="primary" data-triton="guide">Explain it from the start</button><button class="secondary" data-triton="show" aria-pressed="false">Show tappable bits</button><button class="secondary" data-triton="zoom" aria-pressed="false">Make screenshot bigger</button></div>
   <div class="triton-layout"><div class="triton-image-column">
@@ -21,7 +21,7 @@ export function tritonView(){return `<section id="triton-root" class="triton-pag
     <p id="triton-repeat-note" class="triton-repeat-note">No tests. No remembering required.</p>
     <div class="triton-pip-actions"><button data-triton="again" class="secondary">Say it again</button><button data-triton="detail" class="secondary" id="triton-detail">Tell me a little more</button></div>
     <label class="triton-voice"><input type="checkbox" id="triton-voice"> Read Pip’s explanation aloud</label>
-    <p class="triton-authored">Written for this screenshot · works without an API key.</p></div>
+    <p class="triton-authored">Written for this screenshot · available offline.</p></div>
     <div class="triton-guide" id="triton-guide" hidden><button data-triton="previous" class="secondary" aria-label="Previous moment">Previous</button><span id="triton-step"></span><button data-triton="next" class="primary" aria-label="Next moment">Next</button></div>
   </aside></div></section>`;}
 

@@ -17,7 +17,7 @@ export function awardCard(state,moduleId,random=Math.random){
   const index=Math.floor((Number.isFinite(value)?Math.max(0,Math.min(value,1-Number.EPSILON)):0)*choices.length);
   return state.rewards[moduleId]=choices[index];
 }
-export function restoreRewards(completed,saved){
+export function restoreRewards(completed,saved,milestonePolicy=false){
   const rewards={},used=new Set();
   // Reserve valid saved cards before filling any missing or damaged entries.
   for(const id of completed){
@@ -26,6 +26,7 @@ export function restoreRewards(completed,saved){
   }
   for(const id of completed){
     if(rewards[id])continue;
+    if(milestonePolicy)continue;
     const legacy=saved===undefined?moduleRewards[id]:null;
     if(legacy&&!used.has(legacy)){rewards[id]=legacy;used.add(legacy);}
     else{const card=awardCard({rewards},id);if(card)used.add(card);}
@@ -33,7 +34,8 @@ export function restoreRewards(completed,saved){
   return rewards;
 }
 export function collectedCards(state) {
-  return (state.completed||[]).map(moduleId=>({moduleId,card:state.rewards?.[moduleId]||moduleRewards[moduleId]})).filter(reward=>fullDeck.includes(reward.card));
+  const earned=new Set([...(state.completed||[]),...(state.stagePassed||[]).map(id=>'stage:'+id)]);
+  return Object.entries(state.rewards||{}).filter(([id,card])=>earned.has(id)&&fullDeck.includes(card)).map(([moduleId,card])=>({moduleId,card}));
 }
 export function cardName(card) {
   const rank=card.slice(0,-1), suit=card.slice(-1);

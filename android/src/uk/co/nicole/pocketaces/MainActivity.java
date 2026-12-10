@@ -19,6 +19,7 @@ public class MainActivity extends Activity {
   final Set<String> assets=new HashSet<>();WebView web;WebMessagePort port;boolean trusted=false;FrameLayout root;ValueCallback<Uri[]> chooser;String pendingNotes=null;ContentUpdates updates;
   @Override public void onCreate(Bundle state){
     super.onCreate(state);
+    boolean newReminderSchedule=ReminderReceiver.migrate(this);
     try(InputStream input=getAssets().open("web-files.json")){
       ByteArrayOutputStream bytes=new ByteArrayOutputStream();byte[] buffer=new byte[4096];int size;while((size=input.read(buffer))!=-1)bytes.write(buffer,0,size);
       JSONArray files=new JSONArray(new String(bytes.toByteArray(),StandardCharsets.UTF_8));for(int i=0;i<files.length();i++)assets.add(files.getString(i));
@@ -43,7 +44,7 @@ public class MainActivity extends Activity {
       @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest req){if(!req.isForMainFrame())return false;Uri u=req.getUrl();if(BundledContent.isHome(u.toString()))return false;if("https".equals(u.getScheme())||"http".equals(u.getScheme()))try{startActivity(new Intent(Intent.ACTION_VIEW,u));}catch(Exception ignored){}return true;}
       @Override public void onReceivedSslError(WebView view,SslErrorHandler handler,android.net.http.SslError error){handler.cancel();}
     });
-    web.loadUrl(HOME+"/#"+route(getIntent()));ReminderReceiver.schedule(this);
+    web.loadUrl(HOME+"/#"+route(getIntent()));ReminderReceiver.schedule(this);if(newReminderSchedule)root.post(()->requestNotifications());
   }
   String route(Intent intent){String r=intent.getStringExtra("route");return Arrays.asList("home","learn","daily","settings").contains(r)?r:"home";}
   @Override protected void onNewIntent(Intent intent){super.onNewIntent(intent);setIntent(intent);if(web!=null)web.loadUrl(HOME+"/#"+route(intent));}
@@ -63,7 +64,10 @@ public class MainActivity extends Activity {
       if(!trusted||!BundledContent.isHome(web.getUrl()))return;
       try{
         JSONObject data=new JSONObject(message.getData());String action=data.optString("action");
-        if(action.equals("checkContentUpdates")&&updates!=null)updates.check(true,MainActivity.this::updateResult);
+        if(action.equals("getPipTutorStatus"))send(PipTutor.status(MainActivity.this));
+        else if(action.equals("configurePipTutor"))PipTutor.configure(MainActivity.this,MainActivity.this::updateResult);
+        else if(action.equals("askPip"))PipTutor.ask(MainActivity.this,data.optString("json"),MainActivity.this::updateResult);
+        else if(action.equals("checkContentUpdates")&&updates!=null)updates.check(true,MainActivity.this::updateResult);
         else if(action.equals("getContentUpdateStatus")&&updates!=null)send(updates.state());
         else if(action.equals("markContentHealthy")&&updates!=null)updates.healthy();
         else if(action.equals("applyContentUpdate")&&updates!=null&&updates.state().optLong("pendingRevision")>0)recreate();
@@ -78,7 +82,7 @@ public class MainActivity extends Activity {
       }catch(Exception ignored){}
     }});
     String name="pocket-"+UUID.randomUUID();
-    String js="(function(){function receive(e){if(e.data!=="+JSONObject.quote(name)+"||!e.ports.length)return;window.removeEventListener('message',receive);var p=e.ports[0];p.onmessage=function(m){try{window.dispatchEvent(new CustomEvent('pocket-aces-native',{detail:JSON.parse(m.data)}));}catch(e){}};function send(a){p.postMessage(JSON.stringify(a));}window.PocketAcesAndroid={checkContentUpdates:function(){send({action:'checkContentUpdates'});},getContentUpdateStatus:function(){send({action:'getContentUpdateStatus'});},markContentHealthy:function(){send({action:'markContentHealthy'});},applyContentUpdate:function(){send({action:'applyContentUpdate'});},exportDesignNotes:function(j,f){send({action:'exportDesignNotes',json:j,filename:f});},getReminderSettings:function(){send({action:'getReminderSettings'});},saveReminderSettings:function(j){send({action:'saveReminderSettings',json:j});},requestNotifications:function(){send({action:'requestNotifications'});},openNotificationSettings:function(){send({action:'openNotificationSettings'});},testNotification:function(){send({action:'testNotification'});},setAppearance:function(d){send({action:'setAppearance',dark:d});},syncProgress:function(j){send({action:'syncProgress',json:j});}};window.dispatchEvent(new Event('pip-native-ready'));}window.addEventListener('message',receive);})();";
+    String js="(function(){function receive(e){if(e.data!=="+JSONObject.quote(name)+"||!e.ports.length)return;window.removeEventListener('message',receive);var p=e.ports[0];p.onmessage=function(m){try{window.dispatchEvent(new CustomEvent('pocket-aces-native',{detail:JSON.parse(m.data)}));}catch(e){}};function send(a){p.postMessage(JSON.stringify(a));}window.PocketAcesAndroid={getPipTutorStatus:function(){send({action:'getPipTutorStatus'});},configurePipTutor:function(){send({action:'configurePipTutor'});},askPip:function(j){send({action:'askPip',json:j});},checkContentUpdates:function(){send({action:'checkContentUpdates'});},getContentUpdateStatus:function(){send({action:'getContentUpdateStatus'});},markContentHealthy:function(){send({action:'markContentHealthy'});},applyContentUpdate:function(){send({action:'applyContentUpdate'});},exportDesignNotes:function(j,f){send({action:'exportDesignNotes',json:j,filename:f});},getReminderSettings:function(){send({action:'getReminderSettings'});},saveReminderSettings:function(j){send({action:'saveReminderSettings',json:j});},requestNotifications:function(){send({action:'requestNotifications'});},openNotificationSettings:function(){send({action:'openNotificationSettings'});},testNotification:function(){send({action:'testNotification'});},setAppearance:function(d){send({action:'setAppearance',dark:d});},syncProgress:function(j){send({action:'syncProgress',json:j});}};window.dispatchEvent(new Event('pip-native-ready'));}window.addEventListener('message',receive);})();";
     web.evaluateJavascript(js,unused->web.postWebMessage(new WebMessage(name,new WebMessagePort[]{pair[1]}),Uri.parse(HOME)));
   }
   void updateResult(JSONObject result){runOnUiThread(()->{if(!isDestroyed())send(result);});}
@@ -89,7 +93,7 @@ public class MainActivity extends Activity {
   }
   void requestNotifications(){if(Build.VERSION.SDK_INT>=33&&checkSelfPermission("android.permission.POST_NOTIFICATIONS")!=PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"},45);else{ReminderReceiver.schedule(this);send(ReminderReceiver.settings(this));}}
   @Override public void onRequestPermissionsResult(int code,String[] permissions,int[] grants){super.onRequestPermissionsResult(code,permissions,grants);if(code==45){ReminderReceiver.schedule(this);send(ReminderReceiver.settings(this));}}
-  void sync(JSONObject data){SharedPreferences.Editor edit=ReminderReceiver.prefs(this).edit();for(String kind:new String[]{"lesson","quiz"}){String day=data.optString(kind+"Day");if(day.isEmpty()||day.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}"))edit.putString(kind+"Day",day);edit.putBoolean(kind+"Available",data.optBoolean(kind+"Available",true));}edit.putString("nextTitle",data.optString("nextTitle","Your next lesson is waiting.").substring(0,Math.min(180,data.optString("nextTitle","Your next lesson is waiting.").length()))).apply();}
+  void sync(JSONObject data){SharedPreferences.Editor edit=ReminderReceiver.prefs(this).edit();for(String kind:new String[]{"lesson","quiz"}){String day=data.optString(kind+"Day");if(day.isEmpty()||day.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}"))edit.putString(kind+"Day",day);edit.putBoolean(kind+"Available",data.optBoolean(kind+"Available",true));}edit.putString("nextTitle",data.optString("nextTitle","Your next lesson is waiting.").substring(0,Math.min(180,data.optString("nextTitle","Your next lesson is waiting.").length()))).apply();ReminderReceiver.syncCompletion(this);ReminderReceiver.schedule(this);}
   void appearance(boolean dark){
     int color=dark?Color.rgb(17,27,23):Color.rgb(248,246,239);ReminderReceiver.prefs(this).edit().putBoolean("dark",dark).apply();if(root!=null)root.setBackgroundColor(color);if(web!=null)web.setBackgroundColor(color);getWindow().setStatusBarColor(color);getWindow().setNavigationBarColor(color);if(Build.VERSION.SDK_INT>=29)getWindow().setNavigationBarContrastEnforced(false);
     if(Build.VERSION.SDK_INT>=30){WindowInsetsController c=getWindow().getInsetsController();if(c!=null)c.setSystemBarsAppearance(dark?0:WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS|WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS|WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);}else{int flags=getWindow().getDecorView().getSystemUiVisibility();int light=View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;getWindow().getDecorView().setSystemUiVisibility(dark?flags&~light:flags|light);}

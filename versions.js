@@ -1,5 +1,5 @@
-export const interfaceVersion='0.5.1';
-export const interfaceRevision=2026120903;
+export const interfaceVersion='0.6.0';
+export const interfaceRevision=2026121001;
 export const releaseUrl='https://raw.githubusercontent.com/nikki0radz/Pocket-Aces/main/pocket-updates/release.json';
 const downloadBase='https://raw.githubusercontent.com/nikki0radz/Pocket-Aces/main/downloads/';
 const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));

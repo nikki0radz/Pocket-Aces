@@ -1,25 +1,10 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {emptyState,normalizeState,markRead,localDay} from '../engine.js';import {lessons} from '../data.js';import {stages} from '../stages.js';
-import {dailyBank,createDailyRun,ensureDailyRun,dailyRunQuestion,recordDaily,dailyDone} from '../daily-quiz.js';
-function ready(){const s=emptyState();lessons[0].pages.forEach((_,i)=>markRead(s,lessons[0],i));return s;}
-test('early learners get five or ten distinct taught questions, never a one-question quiz',()=>{
- const s=ready();for(const length of [5,10]){const r=createDailyRun(s,'2026-12-09',length);assert.equal(r.questionIds.length,length);assert.equal(new Set(r.questionIds).size,length);assert.ok(r.questionIds.every(id=>id.startsWith('deck:')));}
- assert.equal(createDailyRun(emptyState(),'2026-12-09',5),null);assert.ok(dailyBank(s).every(q=>q.lessonId==='deck'));
-});
-test('a wrong answer changes the example and keeps the current question unpassed',()=>{
- const s=ready(),run=ensureDailyRun(s,'2026-12-09',5),q=dailyRunQuestion(s,run);recordDaily(s,run,q,(q.answer+1)%q.options.length);const retry=dailyRunQuestion(s,run);assert.equal(retry.runQuestionId,q.runQuestionId);assert.notEqual(retry.prompt,q.prompt);assert.equal(run.passed.length,0);assert.equal(dailyDone(s,run.day),false);
-});
-test('quiz progress resumes after reload and only the final correct answer completes the day',()=>{
- let s=ready(),run=ensureDailyRun(s,'2026-12-09',10);for(let i=0;i<4;i++){const q=dailyRunQuestion(s,run);recordDaily(s,run,q,q.answer);}assert.equal(s.lastQuizDay,'');
- s=normalizeState(JSON.parse(JSON.stringify(s)));run=ensureDailyRun(s,'2026-12-09',5);assert.equal(run.questionIds.length,10);assert.equal(run.passed.length,4);
- while(!dailyDone(s,run.day)){const q=dailyRunQuestion(s,run);recordDaily(s,run,q,q.answer);}assert.equal(s.lastQuizDay,'2026-12-09');assert.equal(dailyRunQuestion(s,run),null);assert.equal(Object.keys(s.rewards).length,0);assert.equal(ensureDailyRun(s,'2026-12-10',5).passed.length,0);
-});
-test('the expanded foundation has real lessons and checkpoints for every map stage',()=>{
- assert.equal(stages.length,12);assert.equal(lessons.length,29);const ids=stages.flatMap(s=>s.lessonIds);assert.equal(new Set(ids).size,lessons.length);
- for(const stage of stages){assert.equal(stage.checks.length,5);for(const id of stage.lessonIds){const lesson=lessons.find(l=>l.id===id);assert.ok(lesson.pages.length>=2);assert.ok(lesson.concepts.length>=2);}}
-});
-test('newer lessons and rewards survive a temporary fallback to older content',()=>{
- const s=normalizeState({version:1,rewardPolicy:2,completed:[...lessons.map(l=>l.id),'future-lesson'],seen:{'future-lesson':2},mastery:{'future-lesson':['idea1']},rewards:{'future-lesson':'9♠'}});
- assert.ok(s.future.completed.includes('future-lesson'));assert.equal(s.rewards['future-lesson'],'9♠');
- const again=normalizeState(JSON.parse(JSON.stringify(s)));assert.ok(again.future.completed.includes('future-lesson'));assert.equal(again.rewards['future-lesson'],'9♠');
-});
+import {emptyState,normalizeState} from '../engine.js';import {lessons} from '../data.js';
+import {dailyBank,createDailyRun,ensureDailyRun,dailyRunQuestion,recordDaily,dailyDone,prepareDailyQueue} from '../daily-quiz.js';
+const through=id=>{const s=emptyState();s.completed=lessons.slice(0,lessons.findIndex(l=>l.id===id)+1).map(l=>l.id);return s;};
+const grade=(s,r,day)=>{let q;while(q=dailyRunQuestion(s,r))recordDaily(s,r,q,q.kind==='sort'?q.correctOrder:q.answer,day);};
+test('only completed lessons enter daily practice, with five or ten questions',()=>{const s=emptyState();s.seen.deck=2;assert.equal(dailyBank(s).length,0);assert.equal(createDailyRun(s,'2026-12-10',5),null);s.completed=['deck'];for(const n of[5,10]){const r=createDailyRun(s,'2026-12-10',n);assert.equal(r.questionIds.length,n);assert.equal(new Set(r.questionIds).size,n);assert.ok(r.slots.every(q=>['card','recall'].includes(q.style)));}});
+test('wrong visual answers produce a fresh hand of the same style, not the same card puzzle',()=>{const s=through('rank-ladder'),r=ensureDailyRun(s,'2026-12-10',10),q=dailyRunQuestion(s,r);recordDaily(s,r,q,(q.answer+1)%q.options.length,'2026-12-10');const retry=dailyRunQuestion(s,r);assert.equal(q.style,retry.style);assert.equal(q.runQuestionId,retry.runQuestionId);assert.notDeepEqual(q.cards||q.optionHands,retry.cards||retry.optionHands);assert.equal(r.passed.length,0);assert.equal(dailyDone(s,'2026-12-10'),false);});
+test('unfinished challenges and correct answers carry into tomorrow without a backlog',()=>{let s=through('rank-ladder'),r=ensureDailyRun(s,'2026-12-10',10);for(let i=0;i<3;i++){const q=dailyRunQuestion(s,r);recordDaily(s,r,q,q.kind==='sort'?q.correctOrder:q.answer,'2026-12-10');}s=normalizeState(JSON.parse(JSON.stringify(s)));r=ensureDailyRun(s,'2026-12-11',5);assert.equal(r.startedOn,'2026-12-10');assert.equal(r.questionIds.length,10);assert.equal(r.passed.length,3);grade(s,r,'2026-12-11');assert.equal(s.lastQuizDay,'2026-12-11');assert.equal(dailyDone(s,'2026-12-11'),true);assert.equal(dailyDone(s,'2026-12-10'),false);assert.equal(Object.keys(s.rewards).length,0);});
+test('five unstarted challenges remain ready; additional quizzes work on the same day',()=>{const s=through('river-only'),day='2026-12-10';prepareDailyQueue(s,day,5);assert.equal(Object.values(s.dailyRuns).filter(r=>!r.startedOn).length,5);let r=ensureDailyRun(s,day,5);grade(s,r,day);assert.equal(ensureDailyRun(s,day,5),r);const extra=ensureDailyRun(s,day,5,true);assert.notEqual(extra,r);assert.equal(Object.values(s.dailyRuns).filter(r=>!r.startedOn).length,5);grade(s,extra,day);assert.equal(dailyDone(s,day),true);});
+test('river showdowns require ranking, ties, seven-card use and the river to be passed',()=>{for(const id of ['hand-pair','rank-ladder','tie-five','best-five-seven','turn-only'])assert.ok(createDailyRun(through(id),'2026-12-10',10).slots.every(q=>q.style!=='showdown'));const r=createDailyRun(through('river-only'),'2026-12-10',10);assert.ok(r.slots.filter(q=>q.style==='showdown').length>=4);});

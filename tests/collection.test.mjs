@@ -4,9 +4,9 @@ import {lessons} from '../data.js';
 import {emptyState,normalizeState,markRead,recordAnswer,recordCheckpoint} from '../engine.js';
 import {fullDeck,collectedCards,awardCard} from '../collection.js';
 import {stages} from '../stages.js';
-function finishLesson(s,id){const l=lessons.find(l=>l.id===id);l.pages.forEach((_,i)=>markRead(s,l,i));for(const c of l.concepts)recordAnswer(s,l,c.id,true);}
+function finishLesson(s,id){const l=lessons.find(l=>l.id===id);l.pages.forEach((_,i)=>{markRead(s,l,i);recordAnswer(s,l,l.concepts[i].id,true);});}
 test('short lessons do not grant cards; a fully mastered stage grants exactly one',()=>{
- const s=emptyState(),stage=stages[0];for(const id of stage.lessonIds){finishLesson(s,id);assert.equal(collectedCards(s).length,0);}
+ const s=emptyState();for(const id of stages[0].lessonIds)finishLesson(s,id);for(const q of stages[0].checks)recordCheckpoint(s,stages[0],q.id,true);assert.equal(collectedCards(s).length,0);const stage=stages[1];for(const id of stage.lessonIds){finishLesson(s,id);assert.equal(collectedCards(s).length,0);}
  assert.equal(recordCheckpoint(s,stage,stage.checks[0].id,false),null);assert.equal(collectedCards(s).length,0);
  for(const c of stage.checks)recordCheckpoint(s,stage,c.id,true);
  assert.equal(collectedCards(s).length,1);const earned=collectedCards(s);

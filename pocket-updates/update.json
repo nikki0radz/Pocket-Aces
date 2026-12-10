@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "revision": 2026120903,
+  "revision": 2026121001,
   "minNative": 6,
-  "bytes": 349709,
-  "sha256": "50809f442788759ee9c3dc21fd0bc747f8557b2952b3a47f9abdfbe964127f1c",
-  "file": "content-2026120903.json",
-  "signature": "RoSHCT4vFle82B6TldTvQXPzG4v/e4yOblrlZp91eDYFSf7S1nhsfFxPa0qh0zj0P69fgedKUCHlnXK6cy9K2q1IfATipIS0EH0rzGB3ETYB/P5pdwuWf6foc3jEbzF6thU0OwBkGvFU+uXCDyydchiygqDnoPLpk5l65cmxxve2Px+3LtMKaWQOZFxry8Z84BpDh9ktsiXXtNjFlM22ks3iVD+gp+VK0e6uApUGD5fS3uPyZQ9BnufjR3SyJz0TpCB/SitKAzgvkcL3tWgn+mh2bzlFvBsS/TJQLM2TvBi9RhbyvlRIzxFBSGqemCn0BOWaPbmlxoi8i8w1LM7g4uLkv3ELimdCS7uEN0aQthkGlBesYDdMI4qfwFi0M40lejsNnftI09n4iH1uKARKZGSbywWE1OGmgke8iMdwFMLuA1QkOLf7qpLOVW3jq1jIQvhCRc3Ghocj7gzciCsEW6kV5mvw0SbtVvmwVsKdkkw15waocQZT41zdtjBKXiYx"
+  "bytes": 594675,
+  "sha256": "da9f42f2ddabd062d0c31355818117b6e5bd185692457413d7135fb2a0f03e08",
+  "file": "content-2026121001.json",
+  "signature": "ckL8CezqwyaXNsouZoz/BQMTDuqThxdiE1FnDiH33+rc0Y1G2FqxmsmhQFQm/fyF5aszmFGZYynMzd6CTVuodhlxcfpxkZa2l8Kj8LZo35HhJkzrKiAQNh8ym1z1ECkpTcCKy737AXBaeTUNpu4P6p3lsrRq9iu/VsX9AWVvfi5SEwlRXZvh5jXSNzYksNAX9A18w7AOXxUrS4DkXS03mrIPVk/85UlA8bflzFKazMQKYH8yQPW+J5YryplJ+LyYUHzpq7L3+5GhGYEkACqeKU5vz+bbIwWcwAtAuyy0iJFZMZAUrA3dU0h90zeM8RTOdIvraYXzaui7yek7dYjRFNp4tpLN+GY9c+SvYm99gyUyfPb9AV1YNbC6CWZ7BXl28djjPUO6M9xxBUVSZH2wg0bvV9j9uh+P1SsvorXxIgxvWfEAJ2p0glgxDJ7cHGs+9NO+YeprlK8Hxv3GibPLq0geOGpOqw5rDxPxXXcD0vM+i/nKe2P/8y5DXob/sv1R"
 }

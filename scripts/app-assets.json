@@ -23,8 +23,11 @@
   "stages.js",
   "preferences.js",
   "redesign.css",
-  "curriculum.js",
   "daily-quiz.js",
   "versions.js",
-  "release-key.js"
+  "release-key.js",
+  "course.js",
+  "poker.js",
+  "lesson-format.js",
+  "tutor-context.js"
 ]

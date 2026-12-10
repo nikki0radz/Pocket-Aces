@@ -1,16 +1,18 @@
 {
   "release": {
-    "versionName": "0.5.1",
-    "versionCode": 7,
-    "downloadUrl": "https://raw.githubusercontent.com/nikki0radz/Pocket-Aces/main/downloads/Pocket-Aces-0.5.1.apk",
-    "apkSha256": "123ab7936a760d0a5650cdcf495658bf9262fb5125fa1848e443c782ff5e1593",
-    "publishedAt": "2026-12-09T20:05:36.820550+00:00",
+    "versionName": "0.6.0",
+    "versionCode": 8,
+    "downloadUrl": "https://raw.githubusercontent.com/nikki0radz/Pocket-Aces/main/downloads/Pocket-Aces-0.6.0.apk",
+    "apkSha256": "b4494c271603281b41968bf6a6a8a725b4964555c631383bc1be91bbc5e4e361",
+    "publishedAt": "2026-12-10T12:25:52.911310+00:00",
     "notes": [
-      "App version and update checker in Settings.",
-      "See the installed APK, design version, latest release and last successful check.",
-      "Download a newer APK directly without signing in; Android confirms installation.",
-      "Design updates stay automatic and your learning progress is preserved."
+      "76 bite-sized lessons in prerequisite order, with a practical check after every idea.",
+      "Visual hand games, exact hand comparisons and five offline challenges always ready.",
+      "Unfinished quizzes carry over; wrong answers generate a new example of the same style.",
+      "Pip sits above full-width lesson text with bold, coloured key terms.",
+      "Lesson reminders at 16:00 and quiz reminders at 17:00 by default, with editable times and two-hour snooze.",
+      "Ask Pip about the visible lesson after a one-time secure OpenAI API connection."
     ]
   },
-  "signature": "MRazrKVLXh9+HpuZr/mQFDdKytdGbnV9Q8no0Rt2gMtUBrn65zfN0EGbYnwkXExMOyueoi2qqcwX0AcvdhHv8HFfobRo8wCKdiQBcj6AriqsIrQ0NWSPXNQrPR4oPhF4bwc0JGT3J5UqugOLfV488/pZohJa6cknU0ARNVc7mDVeA07SN42LrZ755XyMhafXOvUbqm5yNpZO2b5vaVl7BBll3R0EBDGooac1MpnlMWQAfIq0MHFpqhEjWiv/duK1SqlaeM0yHcY4otfO+WjaRewZ5r9JJLG/iQW9jALfxiAMZB5grUe9aSNyQmfXJW/JGKGyXXA4Wd2msf81zx+ZLrSfaxihKrJ9ubbYjYrrIe03mVD4CesQHsa+Mz/100RnjYd32VY1IdMlnbpi55l5iiCcM1qR22IWkXHNcTboLqu27eX5h0GlQmuWYiI4zG8fF1RNxFI+TqgS6DKwC73QV6JBFd1+q0BiSVbUfa5uoiGEQ3vJXFRrgbx9iU77+4Ye"
+  "signature": "d0ayaw8IcuMUmgywLpc7rQboPfuq4g5GRmPH6UqmaXHgv8qEj1h0xZNhc/uMoy1rq5/SZmyqktvkedkPXjVpLTE+AqYs8EcKg+vy9VaYEeYSnsr2ypxBK3C5iMlMog9vN0xP/AzsmKoAXdQXt15CdMigxTIfl3/8IwtQfY6bNKcnyHIQVnIEOxcS5EoZ1eOF/e5LQIX3hvuhgAi3/mw7E7nkIY3vLJk29i4NT34v3ZoXvHoq6huJHGYar3bM3NpLcH7Noen2PN+RHGjTgkXcgREZSAARbwDhElHtKmRxfK5Xfpw62j262MzoEP+hW9mqdO6efiUCr9cCErCbLlPcCOtF+nHbNOHxy/PrJXbT2fQueBwUT4lwULGEXE2MyV0yHbyf+fMKBFJbXPMk69wDNgformcx0e/ud8d5H/NPshAjyu0iMGNrlIQ7WaxQxA1NvQt2rAfougYeAeekaNU0O8A9h/8m6nTwXmoNR+XMJK5mlohP3gMGvHkm4/SvjG0M"
 }

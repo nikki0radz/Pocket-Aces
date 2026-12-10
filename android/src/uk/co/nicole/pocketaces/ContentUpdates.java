@@ -11,8 +11,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 /** Signed local content only. No account cookies, credentials or app permissions are updated. */
 public final class ContentUpdates {
- public static final int NATIVE_VERSION=7;
- public static final long BUNDLED_REVISION=2026120903L;
+ public static final int NATIVE_VERSION=8;
+ public static final long BUNDLED_REVISION=2026121001L;
  static final String BASE="https://raw.githubusercontent.com/nikki0radz/Pocket-Aces/main/pocket-updates/";
  static final ExecutorService EXEC=Executors.newSingleThreadExecutor();static final AtomicBoolean BUSY=new AtomicBoolean(false);
  final Context context;final SharedPreferences prefs;final File root;final byte[] key;volatile Set<String> paths=Collections.emptySet();volatile File activeDir=null;volatile String status="current";

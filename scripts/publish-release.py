@@ -16,10 +16,12 @@ release={
  'apkSha256':hashlib.sha256(apk.read_bytes()).hexdigest(),
  'publishedAt':datetime.now(timezone.utc).isoformat(),
  'notes':[
-  'App version and update checker in Settings.',
-  'See the installed APK, design version, latest release and last successful check.',
-  'Download a newer APK directly without signing in; Android confirms installation.',
-  'Design updates stay automatic and your learning progress is preserved.'
+  '76 bite-sized lessons in prerequisite order, with a practical check after every idea.',
+  'Visual hand games, exact hand comparisons and five offline challenges always ready.',
+  'Unfinished quizzes carry over; wrong answers generate a new example of the same style.',
+  'Pip sits above full-width lesson text with bold, coloured key terms.',
+  'Lesson reminders at 16:00 and quiz reminders at 17:00 by default, with editable times and two-hour snooze.',
+  'Ask Pip about the visible lesson after a one-time secure OpenAI API connection.'
  ]}
 password=(root/'signing/password.txt').read_bytes().strip()
 key,_,_=pkcs12.load_key_and_certificates((root/'signing/pocket-aces.jks').read_bytes(),password)

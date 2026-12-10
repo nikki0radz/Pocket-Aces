@@ -9,6 +9,7 @@ public class ReminderCheck {public static void main(String[] args){
  ZonedDateTime spring=ZonedDateTime.parse("2027-03-27T20:00:00Z[Europe/London]");
  ZonedDateTime next=ReminderTime.next(spring,"18:00");if(next.getHour()!=18||next.getOffset().getTotalSeconds()!=3600)throw new AssertionError("DST");
  ZonedDateTime switched=now.withZoneSameInstant(ZoneId.of("Asia/Tokyo"));if(ReminderTime.next(switched,"18:00").getHour()!=18)throw new AssertionError("zone");
+ long t=now.toInstant().toEpochMilli();if(ReminderTime.snooze(t)-t!=7200000L)throw new AssertionError("two hour snooze");
  String day="2026-12-09";
  if(!ReminderTime.shouldRemind(true,true,"","",day))throw new AssertionError("enabled");
  if(ReminderTime.shouldRemind(false,true,"","",day)||ReminderTime.shouldRemind(true,false,"","",day)||ReminderTime.shouldRemind(true,true,day,"",day)||ReminderTime.shouldRemind(true,true,"",day,day))throw new AssertionError("suppression");

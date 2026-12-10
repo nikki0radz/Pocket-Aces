@@ -1,13 +1,13 @@
 {
   "name": "pocket-aces",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "build": "node scripts/build.mjs",
     "dev": "node scripts/serve.mjs",
-    "check": "node --check app.js && node --check watch.js && node --check watch-core.js && node --check worker/index.js && node --check sw.js && node --check triton.js && node --check triton-hand.js && node --check design-review.js && node --check design-notes.js && node --check stages.js && node --check preferences.js && node --check curriculum.js && node --check daily-quiz.js && node --check versions.js && node --check release-key.js"
+    "check": "node --check app.js && node --check watch.js && node --check watch-core.js && node --check worker/index.js && node --check sw.js && node --check triton.js && node --check triton-hand.js && node --check design-review.js && node --check design-notes.js && node --check stages.js && node --check preferences.js && node --check course.js && node --check daily-quiz.js && node --check versions.js && node --check release-key.js && node --check poker.js && node --check lesson-format.js && node --check tutor-context.js"
   },
-  "androidVersionCode": 7
+  "androidVersionCode": 8
 }
